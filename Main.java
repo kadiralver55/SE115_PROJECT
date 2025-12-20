@@ -14,6 +14,38 @@ public class Main {
 
     // ======== REQUIRED METHOD LOAD DATA (Students fill this) ========
     public static void loadData() {
+        String loadedData = "Data_Files/";
+        for (int i = 0; i < MONTHS; i++) {
+            String file = loadedData + months[i] + ".txt";
+            try {
+                Scanner reader = new Scanner(new File(file));
+                reader.nextLine();
+                while (reader.hasNextLine()) {
+                    String line = reader.nextLine();
+                    if (line.trim().isEmpty())
+                        continue;
+                    String[] part = line.split(",");
+                    if (part.length != 3)
+                        continue;
+                    int day = Integer.parseInt(part[0].trim()) - 1;
+                    String commodity = part[1].trim();
+                    int profit = Integer.parseInt(part[2].trim());
+                    int commIndex = -1;
+                    for (int j = 0; j < COMMS; j++) {
+                        if (commodities[j].equals(commodity)) {
+                            commIndex = j;
+                            break;
+                        }
+                    }
+                    if (commIndex != -1 && day >= 0 && day < DAYS) {
+                        data[i][day][commIndex] = profit;
+                    }
+                }
+                reader.close();
+            } catch (IOException e) {
+                System.out.println("Error reading file: " + file);
+            }
+        }
     }
 
     // ======== 10 REQUIRED METHODS (Students fill these) ========
@@ -148,14 +180,14 @@ public class Main {
             if(month<0||month>=MONTHS) return -99999;
             int maxSwing= 0;
             for(int i=0;i<DAYS-1;i++){
-                int todayTotal = 0;
+                int totalToday = 0;
                 int totalTomorrow = 0;
 
                 for(int j=0;j<COMMS;j++){
-                    todayTotal+= data[month][i][j];
+                    totalToday+= data[month][i][j];
                     totalTomorrow+= data[month][i+1][j];
                 }
-                int swing=Math.abs(todayTotal-totalTomorrow);
+                int swing=Math.abs(totalToday-totalTomorrow);
                 if(swing>maxSwing){
                     maxSwing=swing;
                 }
