@@ -61,16 +61,70 @@ public class Main {
         return totalProf;
     }
 
-    public static int bestDayOfMonth(int month) { 
-        return 1234; 
+    public static int bestDayOfMonth(int month) {
+
+        if(month<0 || month>=MONTHS)return -1;
+        int maxProf=Integer.MIN_VALUE;
+        int bestDay=-1;
+
+        for(int i=0;i<DAYS;i++){
+            int totalDaily=0;
+            for(int j=0;j<COMMS;j++){
+                totalDaily+=data[month][i][j];
+            }
+            if(totalDaily>maxProf){
+                maxProf=totalDaily;
+                bestDay=i+1;
+            }
     }
     
-    public static String bestMonthForCommodity(String comm) { 
-        return "DUMMY"; 
+    public static String bestMonthForCommodity(String comm) {
+
+            int cIndex=-1;
+            for(int i=0;i<COMMS;i++){
+                if(commodities[i].equals(comm))cIndex=i;
+            }
+            if(cIndex==-1)return "INVALID_COMMODITY";
+            int maxProf=Integer.MIN_VALUE;
+            int bestMonthInd=-1;
+            for(int i=0;i<MONTHS; i++){
+                int totalMonthly=0;
+                for(int j=0;j<DAYS;j++){
+                    totalMonthly += data[i][j][cIndex];
+                }
+                if(totalMonthly>maxProf){
+                    maxProf=totalMonthly;
+                    bestMonthInd=i;
+                }
+            }
+            return months[bestMonthInd];
     }
 
-    public static int consecutiveLossDays(String comm) { 
-        return 1234; 
+    public static int consecutiveLossDays(String comm) {
+            int cIndex=-1;
+            for(int i=0;i<COMMS;i++){
+                if(commodities[i].equals(comm))cIndex=i;
+            }
+            if(cIndex==-1)return -1;
+
+            int maxStreak=0;
+            int currentStreak=0;
+            for(int i=0;i<MONTHS;i++){
+                for(int j=0;j<DAYS;j++){
+                    if(data[i][j][cIndex]<0){
+                        currentStreak++;
+                    } else{
+                        if(currentStreak>maxStreak){
+                            maxStreak=currentStreak;
+                        }
+                        currentStreak = 0;
+                    }
+                }
+            }
+            if(currentStreak>maxStreak){
+                maxStreak=currentStreak;
+            }
+            return maxStreak;
     }
     
     public static int daysAboveThreshold(String comm, int threshold) { 
