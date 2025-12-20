@@ -127,12 +127,38 @@ public class Main {
             return maxStreak;
     }
     
-    public static int daysAboveThreshold(String comm, int threshold) { 
-        return 1234; 
+    public static int daysAboveThreshold(String comm, int threshold) {
+            int cIndex= -1;
+            for(int i=0;i<COMMS;i++) {
+                if(commodities[i].equals(comm)) cIndex=i;
+            }
+            if(cIndex==-1) return -1;
+
+            int count=0;
+            for(int i=0;i<MONTHS;i++){
+                for(int j=0;j<DAYS;j++){
+                    if(data[i][j][cIndex]>threshold){
+                        count++;
+                    }
+                }
+        }
     }
 
-    public static int biggestDailySwing(int month) { 
-        return 1234; 
+    public static int biggestDailySwing(int month) {
+            if(month<0||month>=MONTHS) return -99999;
+            int maxSwing= 0;
+            for(int i=0;i<DAYS-1;i++){
+                int todayTotal = 0;
+                int totalTomorrow = 0;
+
+                for(int j=0;j<COMMS;j++){
+                    todayTotal+= data[month][i][j];
+                    totalTomorrow+= data[month][i+1][j];
+                }
+                int swing=Math.abs(todayTotal-totalTomorrow);
+                if(swing>maxSwing){
+                    maxSwing=swing;
+                }
     }
     
     public static String compareTwoCommodities(String c1, String c2) { 
